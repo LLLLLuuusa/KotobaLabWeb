@@ -1,0 +1,12 @@
+{
+  "name": "kotobalab-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node scripts/export.mjs",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "node-html-parser": "^7.0.1"
+  }
+}

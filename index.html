@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KotobaLab</title>
+<link rel="stylesheet" href="/assets/app.css">
+<script>
+try {
+  var theme = localStorage.getItem("jnihongo:theme");
+  if (theme !== "dark" && theme !== "light") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.classList.toggle("hide-furigana", localStorage.getItem("jnihongo:display:furigana") === "off");
+  document.documentElement.classList.toggle("hide-translations", localStorage.getItem("jnihongo:display:translations") === "off");
+} catch (e) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="/"><b>KotobaLab</b><small>日语学习</small></a>
+<nav class="site-nav" aria-label="栏目">
+<div class="nav-drop"><a href="/grammar/" data-nav="grammar">语法</a><div class="nav-menu"><a href="/grammar/n5/">N5</a><a href="/grammar/n4/">N4</a><a href="/grammar/n3/">N3</a><a href="/grammar/n2/">N2</a><a href="/grammar/n1/">N1</a></div></div>
+<div class="nav-drop"><a href="/reading/" data-nav="reading">阅读</a><div class="nav-menu"><a href="/reading/n5/">N5</a><a href="/reading/n4/">N4</a><a href="/reading/n3/">N3</a><a href="/reading/n2/">N2</a><a href="/reading/n1/">N1</a></div></div>
+<div class="nav-drop"><a href="/vocabulary/" data-nav="vocabulary">单词</a><div class="nav-menu"><a href="/vocabulary/jlpt/n5/">N5</a><a href="/vocabulary/jlpt/n4/">N4</a><a href="/vocabulary/jlpt/n3/">N3</a><a href="/vocabulary/jlpt/n2/">N2</a><a href="/vocabulary/jlpt/n1/">N1</a></div></div>
+</nav>
+<div class="top-actions">
+<button class="ghost" type="button" data-display-preference="furigana" aria-pressed="true">注音</button>
+<button class="ghost" type="button" data-display-preference="translations" aria-pressed="true">中文</button>
+<button class="ghost" type="button" data-theme-toggle>主题</button>
+</div>
+</header>
+<main id="view"></main>
+<div id="lab-overlay" role="dialog" aria-label="KotobaLab 已隐藏"><div>KotobaLab 已隐藏</div></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
